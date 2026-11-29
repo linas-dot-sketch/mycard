@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анастасія | Street Vibe & Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;600;800;900&family=Permanent+Marker&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #111115;
+            --surface-color: #1c1c24;
+            --text-color: #f4f4f6;
+            --text-muted: #a0a0b0;
+            --accent-pink: #ff2a85;
+            --accent-cyan: #00f0ff;
+            --accent-yellow: #ffe600;
+            --border-color: #333344;
+            --shadow-color: rgba(0, 0, 0, 0.7);
+            --grid-line: rgba(255, 255, 255, 0.04);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f0eff4;
+            --surface-color: #ffffff;
+            --text-color: #16161d;
+            --text-muted: #525266;
+            --accent-pink: #e60067;
+            --accent-cyan: #0099cc;
+            --accent-yellow: #f5b800;
+            --border-color: #16161d;
+            --shadow-color: rgba(22, 22, 29, 0.25);
+            --grid-line: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 32px 32px;
+            overflow-x: hidden;
+        }
+
+        /* Декоративні плями фарби на фоні */
+        .paint-splatter {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        .splatter-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--accent-pink);
+            top: -100px;
+            left: -100px;
+        }
+        .splatter-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-cyan);
+            bottom: -150px;
+            right: -100px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Хедер */
+        header {
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Rubik Spray Paint', cursive;
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            text-shadow: 3px 3px 0px var(--accent-pink);
+            letter-spacing: 2px;
+            transform: rotate(-2deg);
+        }
+
+        .theme-btn {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            background: var(--accent-yellow);
+            color: #111115;
+            border: 3px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--accent-pink);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform: rotate(1deg);
+        }
+
+        .theme-btn:hover {
+            transform: translate(-2px, -2px) rotate(0deg);
+            box-shadow: 6px 6px 0px var(--accent-cyan);
+        }
+
+        .theme-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--accent-pink);
+        }
+
+        /* Головний блок (Hero) */
+        .hero {
+            background: var(--surface-color);
+            border: 3px solid var(--border-color);
+            box-shadow: 10px 10px 0px var(--accent-pink);
+            padding: 45px 40px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            font-size: clamp(2.5rem, 5.5vw, 4rem);
+            line-height: 1.08;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            display: inline-block;
+            border-bottom: 5px solid var(--accent-cyan);
+            padding-bottom: 6px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 720px;
+        }
+
+        .hero p strong {
+            color: var(--text-color);
+        }
+
+        /* Заголовки секцій */
+        .section-title {
+            font-family: 'Permanent Marker', 'Caveat', cursive;
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            transform: rotate(-1.5deg);
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: -5px;
+            bottom: 6px;
+            width: calc(100% + 10px);
+            height: 14px;
+            background: var(--accent-yellow);
+            z-index: -1;
+            transform: rotate(-1deg);
+            opacity: 0.85;
+        }
+
+        [data-theme="dark"] .section-title::after {
+            background: var(--accent-pink);
+            opacity: 0.6;
+        }
+
+        /* Картки інтересів */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 70px;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border: 3px solid var(--border-color);
+            padding: 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-music {
+            box-shadow: 8px 8px 0px var(--accent-cyan);
+        }
+
+        .card-graffiti {
+            box-shadow: 8px 8px 0px var(--accent-yellow);
+        }
+
+        .card-illustration {
+            width: 100%;
+            height: 180px;
+            background: #16161d;
+            border: 2px solid var(--border-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card h3 {
+            font-family: 'Permanent Marker', 'Caveat', cursive;
+            font-size: 2.5rem;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            display: inline-block;
+            transform: rotate(-1deg);
+        }
+
+        .card-music h3 { color: var(--accent-cyan); }
+        .card-graffiti h3 { color: var(--accent-pink); }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Блок навчання */
+        .study-section {
+            margin-bottom: 70px;
+        }
+
+        .study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .study-card {
+            background: var(--surface-color);
+            border: 3px solid var(--border-color);
+            padding: 25px;
+            text-decoration: none;
+            color: var(--text-color);
+            box-shadow: 6px 6px 0px var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .study-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px var(--accent-pink);
+        }
+
+        .study-number {
+            font-family: 'Rubik Spray Paint', cursive;
+            font-size: 2rem;
+            color: var(--accent-yellow);
+            text-shadow: 2px 2px 0px #111115;
+            margin-bottom: 10px;
+        }
+
+        .study-card h4 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .study-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .study-link-label {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Футер */
+        footer {
+            border-top: 3px solid var(--border-color);
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .footer-tag {
+            font-family: 'Permanent Marker', cursive;
+            color: var(--accent-pink);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 30px 20px;
+                box-shadow: 6px 6px 0px var(--accent-pink);
+            }
+            .logo {
+                font-size: 1.6rem;
+            }
+            .theme-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="paint-splatter splatter-1"></div>
+    <div class="paint-splatter splatter-2"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">NASTIA // 11D</div>
+            <button class="theme-btn" id="themeToggle" aria-label="Змінити тему">
+                <span id="themeIcon">☀️</span>
+                <span id="themeText">Денний режим</span>
+            </button>
+        </header>
+
+        <section class="hero">
+            <h1>Привіт, я Анастасія!</h1>
+            <p>
+                Мої хобі — слухати музику і малювати. Хочеш дізнатися більше? Гортай далі!
+            </p>
+        </section>
+
+        <section>
+            <h2 class="section-title">Інтереси</h2>
+            <div class="interests-grid">
+                
+                <!-- Картка про музику -->
+                <article class="card card-music">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- Векторна графіті-ілюстрація на тему музики (Бумбокс та звукові хвилі) -->
+                            <svg width="260" height="150" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Звукові хвилі на фоні -->
+                                <rect x="20" y="55" width="6" height="40" rx="3" fill="#ff2a85"/>
+                                <rect x="32" y="35" width="6" height="80" rx="3" fill="#00f0ff"/>
+                                <rect x="44" y="60" width="6" height="30" rx="3" fill="#ffe600"/>
+                                <rect x="210" y="60" width="6" height="30" rx="3" fill="#ffe600"/>
+                                <rect x="222" y="35" width="6" height="80" rx="3" fill="#00f0ff"/>
+                                <rect x="234" y="55" width="6" height="40" rx="3" fill="#ff2a85"/>
+                                
+                                <!-- Корпус бумбокса -->
+                                <rect x="65" y="42" width="130" height="76" rx="8" fill="#252530" stroke="#00f0ff" stroke-width="3"/>
+                                <!-- Ручка -->
+                                <path d="M90 42V26C90 22.6863 92.6863 20 96 20H164C167.314 20 170 22.6863 170 26V42" stroke="#ffe600" stroke-width="4"/>
+                                <!-- Лівий динамік -->
+                                <circle cx="96" cy="82" r="22" fill="#111115" stroke="#ff2a85" stroke-width="3"/>
+                                <circle cx="96" cy="82" r="8" fill="#00f0ff"/>
+                                <!-- Правий динамік -->
+                                <circle cx="164" cy="82" r="22" fill="#111115" stroke="#ff2a85" stroke-width="3"/>
+                                <circle cx="164" cy="82" r="8" fill="#00f0ff"/>
+                                <!-- Касетна дека по центру -->
+                                <rect x="122" y="62" width="16" height="36" rx="2" fill="#111115" stroke="#ffe600" stroke-width="2"/>
+                                <circle cx="130" cy="72" r="3" fill="#ff2a85"/>
+                                <circle cx="130" cy="88" r="3" fill="#ff2a85"/>
+                                <!-- Еквалайзер зверху -->
+                                <rect x="115" y="49" width="30" height="6" rx="2" fill="#00f0ff"/>
+                            </svg>
+                        </div>
+                        <h3>Музика</h3>
+                        <p>
+                            Без музики в мене не проходить жоден день. Вона завжди десь поруч — під час справ, прогулянок чи відпочинку. У моєму плейлисті купа різних настроїв. Мій улюблений гурт — «TOMORROW X TOGETHER», я знаю усі їхні пісні та слухаю їх вже майже 4 роки!
+                        </p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">#Музика</span>
+                        <span class="tag">#TOMORROW_X_TOGETHER</span>
+                        <span class="tag">#Плейлисти</span>
+                    </div>
+                </article>
+
+                <!-- Картка про графіті -->
+                <article class="card card-graffiti">
+                    <div>
+                        <div class="card-illustration">
+                            <!-- Векторна графіті-ілюстрація (Балончик фарби та стріт-арт сплеск) -->
+                            <svg width="260" height="150" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Хмара фарби -->
+                                <path d="M135 55C150 30 190 25 215 45C235 60 230 95 205 105C185 115 155 100 135 80Z" fill="#ff2a85" opacity="0.85"/>
+                                <circle cx="225" cy="35" r="6" fill="#00f0ff"/>
+                                <circle cx="238" cy="65" r="4" fill="#ffe600"/>
+                                <circle cx="195" cy="22" r="5" fill="#ffe600"/>
+                                <circle cx="215" cy="115" r="7" fill="#00f0ff"/>
+
+                                <!-- Балончик фарби (під кутом) -->
+                                <g transform="rotate(-22 95 85)">
+                                    <!-- Тіло балончика -->
+                                    <rect x="70" y="55" width="46" height="75" rx="6" fill="#00f0ff" stroke="#ffffff" stroke-width="2.5"/>
+                                    <!-- Етикетка -->
+                                    <rect x="70" y="75" width="46" height="32" fill="#111115"/>
+                                    <path d="M78 91L88 83L98 97L108 86" stroke="#ffe600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <!-- Верхня частина -->
+                                    <path d="M74 55C74 45 112 45 112 55" fill="#ffe600" stroke="#ffffff" stroke-width="2"/>
+                                    <!-- Розпилювач -->
+                                    <rect x="88" y="36" width="10" height="10" rx="2" fill="#ffffff"/>
+                                    <circle cx="95" cy="40" r="2" fill="#ff2a85"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <h3>Графіті</h3>
+                        <p>
+                            Я люблю малювати в стилі графіті. Мені подобається експериментувати зі шрифтами, збирати списані блокноти в колекції та вплітати в малюнки деталі, які помітять лише ті, хто придивиться уважніше. У своїх роботах я працюю з контрастами, кольоровими акцентами й багатошаровою структурою, щоб композиція тримала увагу як здалеку, так і зблизька.
+                        </p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">#Графіті</span>
+                        <span class="tag">#СтрітАрт</span>
+                        <span class="tag">#Шрифти</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="study-section">
+            <h2 class="section-title">Мої улюблені сайти для навчання у випускному класі</h2>
+            <div class="study-grid">
+                
+                <a href="https://osvita.ua/test/" target="_blank" rel="noopener noreferrer" class="study-card">
+                    <div>
+                        <div class="study-number">01</div>
+                        <h4>ЗНО-ОНЛАЙН (Освіта.ua)</h4>
+                        <p>Онлайн-тести попередніх років для підготовки до вступних іспитів із можливістю тренуватися за окремими темами та перевіряти результати.</p>
+                    </div>
+                    <span class="study-link-label">Перейти на сайт →</span>
+                </a>
+
+                <a href="https://naurok.com.ua/" target="_blank" rel="noopener noreferrer" class="study-card">
+                    <div>
+                        <div class="study-number">02</div>
+                        <h4>На Урок</h4>
+                        <p>Платформа з тестами та навчальними матеріалами зі шкільних предметів для повторення теорії і закріплення знань.</p>
+                    </div>
+                    <span class="study-link-label">Перейти на сайт →</span>
+                </a>
+
+                <a href="https://lms.e-school.net.ua/" target="_blank" rel="noopener noreferrer" class="study-card">
+                    <div>
+                        <div class="study-number">03</div>
+                        <h4>Всеукраїнська школа онлайн</h4>
+                        <p>Освітній ресурс із відеоуроками, конспектами та завданнями для самостійного опрацювання шкільної програми та підготовки до вступу.</p>
+                    </div>
+                    <span class="study-link-label">Перейти на сайт →</span>
+                </a>
+
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-tag">Stay Creative + Keep Learning</div>
+            <p>©2026 Анастасія • Зроблено з любов'ю до музики, графіті та знань</p>
+        </footer>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const htmlElement = document.documentElement;
+
+        // Перевірка збереженої теми
+        const savedTheme = localStorage.getItem('nastya-theme') || 'dark';
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(newTheme);
+            localStorage.setItem('nastya-theme', newTheme);
+        });
+
+        function applyTheme(theme) {
+            htmlElement.setAttribute('data-theme', theme);
+            if (theme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Денний режим';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Нічний режим';
+            }
+        }
+    </script>
+</body>
+</html>
