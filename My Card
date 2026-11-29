@@ -515,15 +515,24 @@
         const themeText = document.getElementById('themeText');
         const htmlElement = document.documentElement;
 
-        // Перевірка збереженої теми
-        const savedTheme = localStorage.getItem('nastya-theme') || 'dark';
+        // Безпечне читання та запис теми (працює навіть в обмеженому середовищі GitHub / sandbox)
+        let savedTheme = 'dark';
+        try {
+            savedTheme = window.localStorage.getItem('nastya-theme') || 'dark';
+        } catch (e) {
+            savedTheme = 'dark';
+        }
         applyTheme(savedTheme);
 
         themeToggle.addEventListener('click', () => {
             const currentTheme = htmlElement.getAttribute('data-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             applyTheme(newTheme);
-            localStorage.setItem('nastya-theme', newTheme);
+            try {
+                window.localStorage.setItem('nastya-theme', newTheme);
+            } catch (e) {
+                // Ігноруємо помилку сховища, якщо воно заблоковане
+            }
         });
 
         function applyTheme(theme) {
